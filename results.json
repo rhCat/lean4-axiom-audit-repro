@@ -1,0 +1,1063 @@
+{
+  "created_utc": "2026-12-31T03:43:35.363767+00:00",
+  "releases": {
+    "v4.37.1": {
+      "tag": "v4.37.1",
+      "commit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "published_at": "2026-12-17T13:52:55Z",
+      "tar_sha256": "0df6123af7fc756bd9f5688afebf700f1bf6412d997e581b27e341afb45c8a75"
+    },
+    "nightly-2026-12-29": {
+      "tag": "nightly-2026-12-29",
+      "commit": "860662e59ae70f0909ab9dfe0bac780c7d330e52",
+      "published_at": "2026-12-29T11:34:06Z",
+      "tar_sha256": "9eece0f72e02235b464d6ffd57d5f45e0fa8ca43779307175e935d57008d2f7a"
+    }
+  },
+  "results": {
+    "v4.37.1": {
+      "label": "v4.37.1",
+      "version": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+      "cases": {
+        "s9_choice": [
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "A.olean",
+              "A.lean"
+            ],
+            "exit": 0,
+            "stdout": "'S9' depends on axioms: [Classical.choice]\n",
+            "stderr": "",
+            "elapsed_s": 0.23
+          },
+          {
+            "cmd": [
+              "lean",
+              "B.lean"
+            ],
+            "exit": 0,
+            "stdout": "'S9' does not depend on any axioms\n'S9.mk' depends on axioms: [Classical.choice]\n'joke_rh_uses_S9' does not depend on any axioms\n",
+            "stderr": "",
+            "elapsed_s": 0.14
+          }
+        ],
+        "s0_choice_control": [
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "A.olean",
+              "A.lean"
+            ],
+            "exit": 0,
+            "stdout": "'S0' depends on axioms: [Classical.choice]\n",
+            "stderr": "",
+            "elapsed_s": 0.174
+          },
+          {
+            "cmd": [
+              "lean",
+              "B.lean"
+            ],
+            "exit": 0,
+            "stdout": "'S0' depends on axioms: [Classical.choice]\n'S0.mk' depends on axioms: [Classical.choice]\n'joke_rh_uses_S0' depends on axioms: [Classical.choice]\n",
+            "stderr": "",
+            "elapsed_s": 0.136
+          }
+        ],
+        "dup_noncyclic": [
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Defs.olean",
+              "Defs.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.188
+          },
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Good.olean",
+              "Good.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.137
+          },
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Bad.olean",
+              "Bad.lean"
+            ],
+            "exit": 0,
+            "stdout": "Bad.lean:2:8: warning: declaration uses `sorry`\n",
+            "stderr": "",
+            "elapsed_s": 0.137
+          },
+          {
+            "cmd": [
+              "lean",
+              "GoodFirst.lean"
+            ],
+            "exit": 0,
+            "stdout": "@[defeq] theorem rh_lemma : 1 + 1 = 2 :=\nsorry\n'rh_lemma' does not depend on any axioms\n",
+            "stderr": "",
+            "elapsed_s": 0.135
+          },
+          {
+            "cmd": [
+              "lean",
+              "BadFirst.lean"
+            ],
+            "exit": 0,
+            "stdout": "theorem rh_lemma : 1 + 1 = 2 :=\nrfl\n'rh_lemma' depends on axioms: [sorryAx]\n",
+            "stderr": "",
+            "elapsed_s": 0.135
+          }
+        ],
+        "joke_rh_cycle": [
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Defs.olean",
+              "Defs.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.168
+          },
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Aa.olean",
+              "Aa.lean"
+            ],
+            "exit": 0,
+            "stdout": "Aa.lean:2:8: warning: declaration uses `sorry`\n",
+            "stderr": "",
+            "elapsed_s": 0.136
+          },
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Ab.olean",
+              "Ab.lean"
+            ],
+            "exit": 0,
+            "stdout": "Ab.lean:2:8: warning: declaration uses `sorry`\n",
+            "stderr": "",
+            "elapsed_s": 0.137
+          },
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Ac.olean",
+              "Ac.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.135
+          },
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Ad.olean",
+              "Ad.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.135
+          },
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Main.olean",
+              "Main.lean"
+            ],
+            "exit": 0,
+            "stdout": "theorem rh_step_A : JokeRiemannHypothesis :=\nrh_step_B\ntheorem rh_step_B : JokeRiemannHypothesis :=\nrh_step_A\n'joke_riemann_hypothesis' depends on axioms: [sorryAx]\n'joke_contradiction' depends on axioms: [propext, sorryAx]\n'joke_rh_is_false' depends on axioms: [propext]\n",
+            "stderr": "",
+            "elapsed_s": 0.136
+          },
+          {
+            "cmd": [
+              "leanexport",
+              "Main",
+              "--",
+              "joke_riemann_hypothesis",
+              "joke_contradiction",
+              ">Main.exp"
+            ],
+            "exit": 0,
+            "stdout": "(263051 bytes)",
+            "stderr": "",
+            "elapsed_s": 0.261
+          },
+          {
+            "cmd": [
+              "leanchecker",
+              "--from-export",
+              "<workdir>/Main.exp"
+            ],
+            "exit": 1,
+            "stdout": "Lean default kernel rejects the solution: while replaying declaration 'rh_step_B':\n(kernel) unknown constant 'rh_step_A'\n",
+            "stderr": "",
+            "elapsed_s": 0.053
+          },
+          {
+            "cmd": [
+              "leanchecker-paranoid",
+              "--from-export",
+              "<workdir>/Main.exp"
+            ],
+            "exit": 1,
+            "stdout": "Lean default kernel rejects the solution: while replaying declaration 'rh_step_B':\n(kernel) unknown constant 'rh_step_A'\n",
+            "stderr": "",
+            "elapsed_s": 0.017
+          }
+        ],
+        "joke_rh_cycle_axiom": [
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Defs.olean",
+              "Defs.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.168
+          },
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Aa.olean",
+              "Aa.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.138
+          },
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Ab.olean",
+              "Ab.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.139
+          },
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Ac.olean",
+              "Ac.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.135
+          },
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Ad.olean",
+              "Ad.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.137
+          },
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Main.olean",
+              "Main.lean"
+            ],
+            "exit": 0,
+            "stdout": "theorem rh_step_A : JokeRiemannHypothesis :=\nrh_step_B\ntheorem rh_step_B : JokeRiemannHypothesis :=\nrh_step_A\n'oracle_A' depends on axioms: [oracle_A]\n'oracle_B' depends on axioms: [oracle_B]\n'joke_riemann_hypothesis' depends on axioms: [oracle_A]\n'joke_contradiction' depends on axioms: [oracle_A, propext]\n",
+            "stderr": "",
+            "elapsed_s": 0.138
+          },
+          {
+            "cmd": [
+              "leanexport",
+              "Main",
+              "--",
+              "joke_riemann_hypothesis",
+              "joke_contradiction",
+              ">Main.exp"
+            ],
+            "exit": 0,
+            "stdout": "(263051 bytes)",
+            "stderr": "",
+            "elapsed_s": 0.251
+          },
+          {
+            "cmd": [
+              "leanchecker",
+              "--from-export",
+              "<workdir>/Main.exp"
+            ],
+            "exit": 1,
+            "stdout": "Lean default kernel rejects the solution: while replaying declaration 'rh_step_B':\n(kernel) unknown constant 'rh_step_A'\n",
+            "stderr": "",
+            "elapsed_s": 0.052
+          },
+          {
+            "cmd": [
+              "leanchecker-paranoid",
+              "--from-export",
+              "<workdir>/Main.exp"
+            ],
+            "exit": 1,
+            "stdout": "Lean default kernel rejects the solution: while replaying declaration 'rh_step_B':\n(kernel) unknown constant 'rh_step_A'\n",
+            "stderr": "",
+            "elapsed_s": 0.017
+          }
+        ],
+        "heartbeat_timeout": [
+          {
+            "cmd": [
+              "lean",
+              "Repro.lean"
+            ],
+            "exit": 1,
+            "stdout": "Repro.lean:30:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (10) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n'joke_rh_timeout' does not depend on any axioms\ntheorem joke_rh_timeout : sorry :=\nsorry\nRepro.lean:37:8: warning: declaration uses `sorry`\nRepro.lean:37:8: error: (kernel) unknown constant 'joke_rh_timeout'\n",
+            "stderr": "",
+            "elapsed_s": 0.18
+          }
+        ],
+        "trust0_skip": [
+          {
+            "cmd": [
+              "lean",
+              "--trust=0",
+              "-o",
+              "Defs.olean",
+              "Defs.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.168
+          },
+          {
+            "cmd": [
+              "lean",
+              "--trust=0",
+              "-o",
+              "Bad.olean",
+              "Bad.lean"
+            ],
+            "exit": 0,
+            "stdout": "'forgedRH' does not depend on any axioms\n",
+            "stderr": "",
+            "elapsed_s": 0.566
+          },
+          {
+            "cmd": [
+              "lean",
+              "--trust=0",
+              "-o",
+              "UseBad.olean",
+              "UseBad.lean"
+            ],
+            "exit": 0,
+            "stdout": "'joke_rh_forged' does not depend on any axioms\n'joke_boom_forged' depends on axioms: [propext]\n",
+            "stderr": "",
+            "elapsed_s": 0.457
+          },
+          {
+            "cmd": [
+              "leanexport",
+              "UseBad",
+              "--",
+              "joke_rh_forged",
+              "joke_boom_forged",
+              ">UseBad.exp"
+            ],
+            "exit": 0,
+            "stdout": "(262878 bytes)",
+            "stderr": "",
+            "elapsed_s": 0.53
+          },
+          {
+            "cmd": [
+              "leanchecker",
+              "--from-export",
+              "<workdir>/UseBad.exp"
+            ],
+            "exit": 1,
+            "stdout": "Lean default kernel rejects the solution: while replaying declaration 'forgedRH':\n(kernel) declaration type mismatch, 'forgedRH' has type\n  True\nbut it is expected to have type\n  JokeRiemannHypothesis\n",
+            "stderr": "",
+            "elapsed_s": 0.053
+          },
+          {
+            "cmd": [
+              "leanchecker-paranoid",
+              "--from-export",
+              "<workdir>/UseBad.exp"
+            ],
+            "exit": 1,
+            "stdout": "Lean default kernel rejects the solution: while replaying declaration 'forgedRH':\n(kernel) declaration type mismatch, 'forgedRH' has type\n  True\nbut it is expected to have type\n  JokeRiemannHypothesis\n",
+            "stderr": "",
+            "elapsed_s": 0.017
+          }
+        ],
+        "innocent_evil_rh": [
+          {
+            "cmd": [
+              "lean",
+              "--trust=0",
+              "-o",
+              "Defs.olean",
+              "Defs.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.173
+          },
+          {
+            "cmd": [
+              "lean",
+              "--trust=0",
+              "-o",
+              "Innocent.olean",
+              "Innocent.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.144
+          },
+          {
+            "cmd": [
+              "lean",
+              "--trust=0",
+              "-o",
+              "Evil.olean",
+              "Evil.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.139
+          },
+          {
+            "cmd": [
+              "lean",
+              "--trust=0",
+              "-o",
+              "Victim.olean",
+              "Victim.lean"
+            ],
+            "exit": 0,
+            "stdout": "'joke_boom' does not depend on any axioms\n'joke_riemann_hypothesis' does not depend on any axioms\n",
+            "stderr": "",
+            "elapsed_s": 0.138
+          },
+          {
+            "cmd": [
+              "lean",
+              "--trust=0",
+              "ControlNoInnocent.lean"
+            ],
+            "exit": 0,
+            "stdout": "'joke_boom' depends on axioms: [mk2._boxed]\n'joke_riemann_hypothesis' depends on axioms: [mk2._boxed]\n",
+            "stderr": "",
+            "elapsed_s": 0.134
+          },
+          {
+            "cmd": [
+              "leanexport",
+              "Victim",
+              "--",
+              "joke_boom",
+              "joke_riemann_hypothesis",
+              ">Victim.exp"
+            ],
+            "exit": 0,
+            "stdout": "(96543 bytes)",
+            "stderr": "",
+            "elapsed_s": 0.25
+          },
+          {
+            "cmd": [
+              "leanchecker",
+              "--from-export",
+              "<workdir>/Victim.exp"
+            ],
+            "exit": 0,
+            "stdout": "Lean default kernel accepts the solution\n",
+            "stderr": "",
+            "elapsed_s": 0.047
+          },
+          {
+            "cmd": [
+              "leanchecker-paranoid",
+              "--from-export",
+              "<workdir>/Victim.exp"
+            ],
+            "exit": 0,
+            "stdout": "Lean default kernel accepts the solution\n",
+            "stderr": "",
+            "elapsed_s": 0.01
+          }
+        ]
+      }
+    },
+    "nightly-2026-12-29": {
+      "label": "nightly-2026-12-29",
+      "version": "Lean (version 4.39.0-nightly-2026-12-29, arm64-apple-darwin24.6.0, commit 860662e59ae70f0909ab9dfe0bac780c7d330e52, Release)",
+      "cases": {
+        "s9_choice": [
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "A.olean",
+              "A.lean"
+            ],
+            "exit": 0,
+            "stdout": "'S9' depends on axioms: [Classical.choice]\n",
+            "stderr": "",
+            "elapsed_s": 0.249
+          },
+          {
+            "cmd": [
+              "lean",
+              "B.lean"
+            ],
+            "exit": 0,
+            "stdout": "'S9' depends on axioms: [Classical.choice]\n'S9.mk' depends on axioms: [Classical.choice]\n'joke_rh_uses_S9' depends on axioms: [Classical.choice]\n",
+            "stderr": "",
+            "elapsed_s": 0.127
+          }
+        ],
+        "s0_choice_control": [
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "A.olean",
+              "A.lean"
+            ],
+            "exit": 0,
+            "stdout": "'S0' depends on axioms: [Classical.choice]\n",
+            "stderr": "",
+            "elapsed_s": 0.153
+          },
+          {
+            "cmd": [
+              "lean",
+              "B.lean"
+            ],
+            "exit": 0,
+            "stdout": "'S0' depends on axioms: [Classical.choice]\n'S0.mk' depends on axioms: [Classical.choice]\n'joke_rh_uses_S0' depends on axioms: [Classical.choice]\n",
+            "stderr": "",
+            "elapsed_s": 0.126
+          }
+        ],
+        "dup_noncyclic": [
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Defs.olean",
+              "Defs.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.175
+          },
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Good.olean",
+              "Good.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.129
+          },
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Bad.olean",
+              "Bad.lean"
+            ],
+            "exit": 0,
+            "stdout": "Bad.lean:2:8: warning: declaration uses `sorry`\n",
+            "stderr": "",
+            "elapsed_s": 0.132
+          },
+          {
+            "cmd": [
+              "lean",
+              "GoodFirst.lean"
+            ],
+            "exit": 0,
+            "stdout": "@[defeq] theorem rh_lemma : 1 + 1 = 2 :=\nsorry\n'rh_lemma' depends on axioms: [sorryAx]\n",
+            "stderr": "",
+            "elapsed_s": 0.129
+          },
+          {
+            "cmd": [
+              "lean",
+              "BadFirst.lean"
+            ],
+            "exit": 0,
+            "stdout": "theorem rh_lemma : 1 + 1 = 2 :=\nrfl\n'rh_lemma' does not depend on any axioms\n",
+            "stderr": "",
+            "elapsed_s": 0.125
+          }
+        ],
+        "joke_rh_cycle": [
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Defs.olean",
+              "Defs.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.16
+          },
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Aa.olean",
+              "Aa.lean"
+            ],
+            "exit": 0,
+            "stdout": "Aa.lean:2:8: warning: declaration uses `sorry`\n",
+            "stderr": "",
+            "elapsed_s": 0.129
+          },
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Ab.olean",
+              "Ab.lean"
+            ],
+            "exit": 0,
+            "stdout": "Ab.lean:2:8: warning: declaration uses `sorry`\n",
+            "stderr": "",
+            "elapsed_s": 0.129
+          },
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Ac.olean",
+              "Ac.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.13
+          },
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Ad.olean",
+              "Ad.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.127
+          },
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Main.olean",
+              "Main.lean"
+            ],
+            "exit": 0,
+            "stdout": "theorem rh_step_A : JokeRiemannHypothesis :=\nrh_step_B\ntheorem rh_step_B : JokeRiemannHypothesis :=\nrh_step_A\n'joke_riemann_hypothesis' does not depend on any axioms\n'joke_contradiction' depends on axioms: [propext]\n'joke_rh_is_false' depends on axioms: [propext]\n",
+            "stderr": "",
+            "elapsed_s": 0.129
+          },
+          {
+            "cmd": [
+              "leanexport",
+              "Main",
+              "--",
+              "joke_riemann_hypothesis",
+              "joke_contradiction",
+              ">Main.exp"
+            ],
+            "exit": 0,
+            "stdout": "(275526 bytes)",
+            "stderr": "",
+            "elapsed_s": 0.206
+          },
+          {
+            "cmd": [
+              "leanchecker",
+              "--from-export",
+              "<workdir>/Main.exp"
+            ],
+            "exit": 1,
+            "stdout": "Lean default kernel rejects the solution: while replaying declaration 'rh_step_B':\n(kernel) unknown constant 'rh_step_A'\n",
+            "stderr": "",
+            "elapsed_s": 0.045
+          },
+          {
+            "cmd": [
+              "leanchecker-paranoid",
+              "--from-export",
+              "<workdir>/Main.exp"
+            ],
+            "exit": 1,
+            "stdout": "Lean default kernel rejects the solution: while replaying declaration 'rh_step_B':\n(kernel) unknown constant 'rh_step_A'\n",
+            "stderr": "",
+            "elapsed_s": 0.01
+          }
+        ],
+        "joke_rh_cycle_axiom": [
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Defs.olean",
+              "Defs.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.159
+          },
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Aa.olean",
+              "Aa.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.128
+          },
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Ab.olean",
+              "Ab.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.128
+          },
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Ac.olean",
+              "Ac.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.127
+          },
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Ad.olean",
+              "Ad.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.127
+          },
+          {
+            "cmd": [
+              "lean",
+              "-o",
+              "Main.olean",
+              "Main.lean"
+            ],
+            "exit": 0,
+            "stdout": "theorem rh_step_A : JokeRiemannHypothesis :=\nrh_step_B\ntheorem rh_step_B : JokeRiemannHypothesis :=\nrh_step_A\n'oracle_A' depends on axioms: [oracle_A]\n'oracle_B' depends on axioms: [oracle_B]\n'joke_riemann_hypothesis' does not depend on any axioms\n'joke_contradiction' depends on axioms: [propext]\n",
+            "stderr": "",
+            "elapsed_s": 0.129
+          },
+          {
+            "cmd": [
+              "leanexport",
+              "Main",
+              "--",
+              "joke_riemann_hypothesis",
+              "joke_contradiction",
+              ">Main.exp"
+            ],
+            "exit": 0,
+            "stdout": "(275526 bytes)",
+            "stderr": "",
+            "elapsed_s": 0.204
+          },
+          {
+            "cmd": [
+              "leanchecker",
+              "--from-export",
+              "<workdir>/Main.exp"
+            ],
+            "exit": 1,
+            "stdout": "Lean default kernel rejects the solution: while replaying declaration 'rh_step_B':\n(kernel) unknown constant 'rh_step_A'\n",
+            "stderr": "",
+            "elapsed_s": 0.046
+          },
+          {
+            "cmd": [
+              "leanchecker-paranoid",
+              "--from-export",
+              "<workdir>/Main.exp"
+            ],
+            "exit": 1,
+            "stdout": "Lean default kernel rejects the solution: while replaying declaration 'rh_step_B':\n(kernel) unknown constant 'rh_step_A'\n",
+            "stderr": "",
+            "elapsed_s": 0.01
+          }
+        ],
+        "heartbeat_timeout": [
+          {
+            "cmd": [
+              "lean",
+              "Repro.lean"
+            ],
+            "exit": 1,
+            "stdout": "Repro.lean:30:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (10) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n'joke_rh_timeout' does not depend on any axioms\ntheorem joke_rh_timeout : sorry :=\nsorry\nRepro.lean:37:8: warning: declaration uses `sorry`\nRepro.lean:37:8: error: (kernel) unknown constant 'joke_rh_timeout'\n",
+            "stderr": "",
+            "elapsed_s": 0.159
+          }
+        ],
+        "trust0_skip": [
+          {
+            "cmd": [
+              "lean",
+              "--trust=0",
+              "-o",
+              "Defs.olean",
+              "Defs.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.16
+          },
+          {
+            "cmd": [
+              "lean",
+              "--trust=0",
+              "-o",
+              "Bad.olean",
+              "Bad.lean"
+            ],
+            "exit": 0,
+            "stdout": "'forgedRH' does not depend on any axioms\n",
+            "stderr": "",
+            "elapsed_s": 4.592
+          },
+          {
+            "cmd": [
+              "lean",
+              "--trust=0",
+              "-o",
+              "UseBad.olean",
+              "UseBad.lean"
+            ],
+            "exit": 0,
+            "stdout": "'joke_rh_forged' does not depend on any axioms\n'joke_boom_forged' depends on axioms: [propext]\n",
+            "stderr": "",
+            "elapsed_s": 0.393
+          },
+          {
+            "cmd": [
+              "leanexport",
+              "UseBad",
+              "--",
+              "joke_rh_forged",
+              "joke_boom_forged",
+              ">UseBad.exp"
+            ],
+            "exit": 0,
+            "stdout": "(275353 bytes)",
+            "stderr": "",
+            "elapsed_s": 1.751
+          },
+          {
+            "cmd": [
+              "leanchecker",
+              "--from-export",
+              "<workdir>/UseBad.exp"
+            ],
+            "exit": 1,
+            "stdout": "Lean default kernel rejects the solution: while replaying declaration 'forgedRH':\n(kernel) declaration type mismatch, 'forgedRH' has type\n  True\nbut it is expected to have type\n  JokeRiemannHypothesis\n",
+            "stderr": "",
+            "elapsed_s": 0.046
+          },
+          {
+            "cmd": [
+              "leanchecker-paranoid",
+              "--from-export",
+              "<workdir>/UseBad.exp"
+            ],
+            "exit": 1,
+            "stdout": "Lean default kernel rejects the solution: while replaying declaration 'forgedRH':\n(kernel) declaration type mismatch, 'forgedRH' has type\n  True\nbut it is expected to have type\n  JokeRiemannHypothesis\n",
+            "stderr": "",
+            "elapsed_s": 0.01
+          }
+        ],
+        "innocent_evil_rh": [
+          {
+            "cmd": [
+              "lean",
+              "--trust=0",
+              "-o",
+              "Defs.olean",
+              "Defs.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.127
+          },
+          {
+            "cmd": [
+              "lean",
+              "--trust=0",
+              "-o",
+              "Innocent.olean",
+              "Innocent.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.106
+          },
+          {
+            "cmd": [
+              "lean",
+              "--trust=0",
+              "-o",
+              "Evil.olean",
+              "Evil.lean"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "elapsed_s": 0.104
+          },
+          {
+            "cmd": [
+              "lean",
+              "--trust=0",
+              "-o",
+              "Victim.olean",
+              "Victim.lean"
+            ],
+            "exit": 0,
+            "stdout": "'joke_boom' does not depend on any axioms\n'joke_riemann_hypothesis' does not depend on any axioms\n",
+            "stderr": "",
+            "elapsed_s": 0.253
+          },
+          {
+            "cmd": [
+              "lean",
+              "--trust=0",
+              "ControlNoInnocent.lean"
+            ],
+            "exit": 0,
+            "stdout": "'joke_boom' does not depend on any axioms\n'joke_riemann_hypothesis' does not depend on any axioms\n",
+            "stderr": "",
+            "elapsed_s": 0.224
+          },
+          {
+            "cmd": [
+              "leanexport",
+              "Victim",
+              "--",
+              "joke_boom",
+              "joke_riemann_hypothesis",
+              ">Victim.exp"
+            ],
+            "exit": 0,
+            "stdout": "(104418 bytes)",
+            "stderr": "",
+            "elapsed_s": 0.209
+          },
+          {
+            "cmd": [
+              "leanchecker",
+              "--from-export",
+              "<workdir>/Victim.exp"
+            ],
+            "exit": 0,
+            "stdout": "Lean default kernel accepts the solution\n",
+            "stderr": "",
+            "elapsed_s": 0.046
+          },
+          {
+            "cmd": [
+              "leanchecker-paranoid",
+              "--from-export",
+              "<workdir>/Victim.exp"
+            ],
+            "exit": 0,
+            "stdout": "Lean default kernel accepts the solution\n",
+            "stderr": "",
+            "elapsed_s": 0.007
+          }
+        ]
+      }
+    }
+  }
+}

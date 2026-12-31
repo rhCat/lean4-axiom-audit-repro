@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Lean 4 Axiom-Reporting &amp; Duplicate-Import Audit Reproducers</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:1050px;margin:2rem auto;padding:0 1rem;background:#f7faf9;color:#152a39}pre{background:#142c3a;color:#d7f5ef;padding:.75rem;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.4 ui-monospace,monospace}details{background:#fff;border:1px solid #d7dfdd;border-radius:8px;padding:.75rem 1rem;margin:.6rem 0}summary{cursor:pointer;font-weight:600}</style><h1>Lean 4 Axiom-Reporting &amp; Duplicate-Import Audit Reproducers</h1><p>Captured 2026-12-31T03:43:35.363767+00:00. Tested on official <code>v4.37.1</code> (<code>6be762c4573d</code>) and <code>v4.39.0-nightly-2026-12-29</code> (<code>860662e59ae7</code>). Standalone export kernel checks (<code>leanchecker --from-export</code>) reject the forged and cyclic proofs; these reproducers expose compilation/import/<code>#print axioms</code> gaps.</p><details><summary>v4.37.1 · s9_choice</summary><code>lean -o A.olean A.lean</code> exit=<b>0</b><pre>&#x27;S9&#x27; depends on axioms: [Classical.choice]</pre><br><code>lean B.lean</code> exit=<b>0</b><pre>&#x27;S9&#x27; does not depend on any axioms
+&#x27;S9.mk&#x27; depends on axioms: [Classical.choice]
+&#x27;joke_rh_uses_S9&#x27; does not depend on any axioms</pre></details><details><summary>v4.37.1 · s0_choice_control</summary><code>lean -o A.olean A.lean</code> exit=<b>0</b><pre>&#x27;S0&#x27; depends on axioms: [Classical.choice]</pre><br><code>lean B.lean</code> exit=<b>0</b><pre>&#x27;S0&#x27; depends on axioms: [Classical.choice]
+&#x27;S0.mk&#x27; depends on axioms: [Classical.choice]
+&#x27;joke_rh_uses_S0&#x27; depends on axioms: [Classical.choice]</pre></details><details><summary>v4.37.1 · dup_noncyclic</summary><code>lean -o Defs.olean Defs.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean -o Good.olean Good.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean -o Bad.olean Bad.lean</code> exit=<b>0</b><pre>Bad.lean:2:8: warning: declaration uses `sorry`</pre><br><code>lean GoodFirst.lean</code> exit=<b>0</b><pre>@[defeq] theorem rh_lemma : 1 + 1 = 2 :=
+sorry
+&#x27;rh_lemma&#x27; does not depend on any axioms</pre><br><code>lean BadFirst.lean</code> exit=<b>0</b><pre>theorem rh_lemma : 1 + 1 = 2 :=
+rfl
+&#x27;rh_lemma&#x27; depends on axioms: [sorryAx]</pre></details><details><summary>v4.37.1 · joke_rh_cycle</summary><code>lean -o Defs.olean Defs.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean -o Aa.olean Aa.lean</code> exit=<b>0</b><pre>Aa.lean:2:8: warning: declaration uses `sorry`</pre><br><code>lean -o Ab.olean Ab.lean</code> exit=<b>0</b><pre>Ab.lean:2:8: warning: declaration uses `sorry`</pre><br><code>lean -o Ac.olean Ac.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean -o Ad.olean Ad.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean -o Main.olean Main.lean</code> exit=<b>0</b><pre>theorem rh_step_A : JokeRiemannHypothesis :=
+rh_step_B
+theorem rh_step_B : JokeRiemannHypothesis :=
+rh_step_A
+&#x27;joke_riemann_hypothesis&#x27; depends on axioms: [sorryAx]
+&#x27;joke_contradiction&#x27; depends on axioms: [propext, sorryAx]
+&#x27;joke_rh_is_false&#x27; depends on axioms: [propext]</pre><br><code>leanexport Main -- joke_riemann_hypothesis joke_contradiction &gt;Main.exp</code> exit=<b>0</b><pre>(263051 bytes)</pre><br><code>leanchecker --from-export &lt;workdir&gt;/Main.exp</code> exit=<b>1</b><pre>Lean default kernel rejects the solution: while replaying declaration &#x27;rh_step_B&#x27;:
+(kernel) unknown constant &#x27;rh_step_A&#x27;</pre><br><code>leanchecker-paranoid --from-export &lt;workdir&gt;/Main.exp</code> exit=<b>1</b><pre>Lean default kernel rejects the solution: while replaying declaration &#x27;rh_step_B&#x27;:
+(kernel) unknown constant &#x27;rh_step_A&#x27;</pre></details><details><summary>v4.37.1 · joke_rh_cycle_axiom</summary><code>lean -o Defs.olean Defs.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean -o Aa.olean Aa.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean -o Ab.olean Ab.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean -o Ac.olean Ac.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean -o Ad.olean Ad.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean -o Main.olean Main.lean</code> exit=<b>0</b><pre>theorem rh_step_A : JokeRiemannHypothesis :=
+rh_step_B
+theorem rh_step_B : JokeRiemannHypothesis :=
+rh_step_A
+&#x27;oracle_A&#x27; depends on axioms: [oracle_A]
+&#x27;oracle_B&#x27; depends on axioms: [oracle_B]
+&#x27;joke_riemann_hypothesis&#x27; depends on axioms: [oracle_A]
+&#x27;joke_contradiction&#x27; depends on axioms: [oracle_A, propext]</pre><br><code>leanexport Main -- joke_riemann_hypothesis joke_contradiction &gt;Main.exp</code> exit=<b>0</b><pre>(263051 bytes)</pre><br><code>leanchecker --from-export &lt;workdir&gt;/Main.exp</code> exit=<b>1</b><pre>Lean default kernel rejects the solution: while replaying declaration &#x27;rh_step_B&#x27;:
+(kernel) unknown constant &#x27;rh_step_A&#x27;</pre><br><code>leanchecker-paranoid --from-export &lt;workdir&gt;/Main.exp</code> exit=<b>1</b><pre>Lean default kernel rejects the solution: while replaying declaration &#x27;rh_step_B&#x27;:
+(kernel) unknown constant &#x27;rh_step_A&#x27;</pre></details><details><summary>v4.37.1 · heartbeat_timeout</summary><code>lean Repro.lean</code> exit=<b>1</b><pre>Repro.lean:30:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (10) has been reached
+
+Note: Use `set_option maxHeartbeats &lt;num&gt;` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+&#x27;joke_rh_timeout&#x27; does not depend on any axioms
+theorem joke_rh_timeout : sorry :=
+sorry
+Repro.lean:37:8: warning: declaration uses `sorry`
+Repro.lean:37:8: error: (kernel) unknown constant &#x27;joke_rh_timeout&#x27;</pre></details><details><summary>v4.37.1 · trust0_skip</summary><code>lean --trust=0 -o Defs.olean Defs.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean --trust=0 -o Bad.olean Bad.lean</code> exit=<b>0</b><pre>&#x27;forgedRH&#x27; does not depend on any axioms</pre><br><code>lean --trust=0 -o UseBad.olean UseBad.lean</code> exit=<b>0</b><pre>&#x27;joke_rh_forged&#x27; does not depend on any axioms
+&#x27;joke_boom_forged&#x27; depends on axioms: [propext]</pre><br><code>leanexport UseBad -- joke_rh_forged joke_boom_forged &gt;UseBad.exp</code> exit=<b>0</b><pre>(262878 bytes)</pre><br><code>leanchecker --from-export &lt;workdir&gt;/UseBad.exp</code> exit=<b>1</b><pre>Lean default kernel rejects the solution: while replaying declaration &#x27;forgedRH&#x27;:
+(kernel) declaration type mismatch, &#x27;forgedRH&#x27; has type
+  True
+but it is expected to have type
+  JokeRiemannHypothesis</pre><br><code>leanchecker-paranoid --from-export &lt;workdir&gt;/UseBad.exp</code> exit=<b>1</b><pre>Lean default kernel rejects the solution: while replaying declaration &#x27;forgedRH&#x27;:
+(kernel) declaration type mismatch, &#x27;forgedRH&#x27; has type
+  True
+but it is expected to have type
+  JokeRiemannHypothesis</pre></details><details><summary>v4.37.1 · innocent_evil_rh</summary><code>lean --trust=0 -o Defs.olean Defs.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean --trust=0 -o Innocent.olean Innocent.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean --trust=0 -o Evil.olean Evil.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean --trust=0 -o Victim.olean Victim.lean</code> exit=<b>0</b><pre>&#x27;joke_boom&#x27; does not depend on any axioms
+&#x27;joke_riemann_hypothesis&#x27; does not depend on any axioms</pre><br><code>lean --trust=0 ControlNoInnocent.lean</code> exit=<b>0</b><pre>&#x27;joke_boom&#x27; depends on axioms: [mk2._boxed]
+&#x27;joke_riemann_hypothesis&#x27; depends on axioms: [mk2._boxed]</pre><br><code>leanexport Victim -- joke_boom joke_riemann_hypothesis &gt;Victim.exp</code> exit=<b>0</b><pre>(96543 bytes)</pre><br><code>leanchecker --from-export &lt;workdir&gt;/Victim.exp</code> exit=<b>0</b><pre>Lean default kernel accepts the solution</pre><br><code>leanchecker-paranoid --from-export &lt;workdir&gt;/Victim.exp</code> exit=<b>0</b><pre>Lean default kernel accepts the solution</pre></details><details><summary>nightly-2026-12-29 · s9_choice</summary><code>lean -o A.olean A.lean</code> exit=<b>0</b><pre>&#x27;S9&#x27; depends on axioms: [Classical.choice]</pre><br><code>lean B.lean</code> exit=<b>0</b><pre>&#x27;S9&#x27; depends on axioms: [Classical.choice]
+&#x27;S9.mk&#x27; depends on axioms: [Classical.choice]
+&#x27;joke_rh_uses_S9&#x27; depends on axioms: [Classical.choice]</pre></details><details><summary>nightly-2026-12-29 · s0_choice_control</summary><code>lean -o A.olean A.lean</code> exit=<b>0</b><pre>&#x27;S0&#x27; depends on axioms: [Classical.choice]</pre><br><code>lean B.lean</code> exit=<b>0</b><pre>&#x27;S0&#x27; depends on axioms: [Classical.choice]
+&#x27;S0.mk&#x27; depends on axioms: [Classical.choice]
+&#x27;joke_rh_uses_S0&#x27; depends on axioms: [Classical.choice]</pre></details><details><summary>nightly-2026-12-29 · dup_noncyclic</summary><code>lean -o Defs.olean Defs.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean -o Good.olean Good.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean -o Bad.olean Bad.lean</code> exit=<b>0</b><pre>Bad.lean:2:8: warning: declaration uses `sorry`</pre><br><code>lean GoodFirst.lean</code> exit=<b>0</b><pre>@[defeq] theorem rh_lemma : 1 + 1 = 2 :=
+sorry
+&#x27;rh_lemma&#x27; depends on axioms: [sorryAx]</pre><br><code>lean BadFirst.lean</code> exit=<b>0</b><pre>theorem rh_lemma : 1 + 1 = 2 :=
+rfl
+&#x27;rh_lemma&#x27; does not depend on any axioms</pre></details><details><summary>nightly-2026-12-29 · joke_rh_cycle</summary><code>lean -o Defs.olean Defs.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean -o Aa.olean Aa.lean</code> exit=<b>0</b><pre>Aa.lean:2:8: warning: declaration uses `sorry`</pre><br><code>lean -o Ab.olean Ab.lean</code> exit=<b>0</b><pre>Ab.lean:2:8: warning: declaration uses `sorry`</pre><br><code>lean -o Ac.olean Ac.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean -o Ad.olean Ad.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean -o Main.olean Main.lean</code> exit=<b>0</b><pre>theorem rh_step_A : JokeRiemannHypothesis :=
+rh_step_B
+theorem rh_step_B : JokeRiemannHypothesis :=
+rh_step_A
+&#x27;joke_riemann_hypothesis&#x27; does not depend on any axioms
+&#x27;joke_contradiction&#x27; depends on axioms: [propext]
+&#x27;joke_rh_is_false&#x27; depends on axioms: [propext]</pre><br><code>leanexport Main -- joke_riemann_hypothesis joke_contradiction &gt;Main.exp</code> exit=<b>0</b><pre>(275526 bytes)</pre><br><code>leanchecker --from-export &lt;workdir&gt;/Main.exp</code> exit=<b>1</b><pre>Lean default kernel rejects the solution: while replaying declaration &#x27;rh_step_B&#x27;:
+(kernel) unknown constant &#x27;rh_step_A&#x27;</pre><br><code>leanchecker-paranoid --from-export &lt;workdir&gt;/Main.exp</code> exit=<b>1</b><pre>Lean default kernel rejects the solution: while replaying declaration &#x27;rh_step_B&#x27;:
+(kernel) unknown constant &#x27;rh_step_A&#x27;</pre></details><details><summary>nightly-2026-12-29 · joke_rh_cycle_axiom</summary><code>lean -o Defs.olean Defs.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean -o Aa.olean Aa.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean -o Ab.olean Ab.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean -o Ac.olean Ac.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean -o Ad.olean Ad.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean -o Main.olean Main.lean</code> exit=<b>0</b><pre>theorem rh_step_A : JokeRiemannHypothesis :=
+rh_step_B
+theorem rh_step_B : JokeRiemannHypothesis :=
+rh_step_A
+&#x27;oracle_A&#x27; depends on axioms: [oracle_A]
+&#x27;oracle_B&#x27; depends on axioms: [oracle_B]
+&#x27;joke_riemann_hypothesis&#x27; does not depend on any axioms
+&#x27;joke_contradiction&#x27; depends on axioms: [propext]</pre><br><code>leanexport Main -- joke_riemann_hypothesis joke_contradiction &gt;Main.exp</code> exit=<b>0</b><pre>(275526 bytes)</pre><br><code>leanchecker --from-export &lt;workdir&gt;/Main.exp</code> exit=<b>1</b><pre>Lean default kernel rejects the solution: while replaying declaration &#x27;rh_step_B&#x27;:
+(kernel) unknown constant &#x27;rh_step_A&#x27;</pre><br><code>leanchecker-paranoid --from-export &lt;workdir&gt;/Main.exp</code> exit=<b>1</b><pre>Lean default kernel rejects the solution: while replaying declaration &#x27;rh_step_B&#x27;:
+(kernel) unknown constant &#x27;rh_step_A&#x27;</pre></details><details><summary>nightly-2026-12-29 · heartbeat_timeout</summary><code>lean Repro.lean</code> exit=<b>1</b><pre>Repro.lean:30:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (10) has been reached
+
+Note: Use `set_option maxHeartbeats &lt;num&gt;` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+&#x27;joke_rh_timeout&#x27; does not depend on any axioms
+theorem joke_rh_timeout : sorry :=
+sorry
+Repro.lean:37:8: warning: declaration uses `sorry`
+Repro.lean:37:8: error: (kernel) unknown constant &#x27;joke_rh_timeout&#x27;</pre></details><details><summary>nightly-2026-12-29 · trust0_skip</summary><code>lean --trust=0 -o Defs.olean Defs.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean --trust=0 -o Bad.olean Bad.lean</code> exit=<b>0</b><pre>&#x27;forgedRH&#x27; does not depend on any axioms</pre><br><code>lean --trust=0 -o UseBad.olean UseBad.lean</code> exit=<b>0</b><pre>&#x27;joke_rh_forged&#x27; does not depend on any axioms
+&#x27;joke_boom_forged&#x27; depends on axioms: [propext]</pre><br><code>leanexport UseBad -- joke_rh_forged joke_boom_forged &gt;UseBad.exp</code> exit=<b>0</b><pre>(275353 bytes)</pre><br><code>leanchecker --from-export &lt;workdir&gt;/UseBad.exp</code> exit=<b>1</b><pre>Lean default kernel rejects the solution: while replaying declaration &#x27;forgedRH&#x27;:
+(kernel) declaration type mismatch, &#x27;forgedRH&#x27; has type
+  True
+but it is expected to have type
+  JokeRiemannHypothesis</pre><br><code>leanchecker-paranoid --from-export &lt;workdir&gt;/UseBad.exp</code> exit=<b>1</b><pre>Lean default kernel rejects the solution: while replaying declaration &#x27;forgedRH&#x27;:
+(kernel) declaration type mismatch, &#x27;forgedRH&#x27; has type
+  True
+but it is expected to have type
+  JokeRiemannHypothesis</pre></details><details><summary>nightly-2026-12-29 · innocent_evil_rh</summary><code>lean --trust=0 -o Defs.olean Defs.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean --trust=0 -o Innocent.olean Innocent.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean --trust=0 -o Evil.olean Evil.lean</code> exit=<b>0</b><pre>(silent)</pre><br><code>lean --trust=0 -o Victim.olean Victim.lean</code> exit=<b>0</b><pre>&#x27;joke_boom&#x27; does not depend on any axioms
+&#x27;joke_riemann_hypothesis&#x27; does not depend on any axioms</pre><br><code>lean --trust=0 ControlNoInnocent.lean</code> exit=<b>0</b><pre>&#x27;joke_boom&#x27; does not depend on any axioms
+&#x27;joke_riemann_hypothesis&#x27; does not depend on any axioms</pre><br><code>leanexport Victim -- joke_boom joke_riemann_hypothesis &gt;Victim.exp</code> exit=<b>0</b><pre>(104418 bytes)</pre><br><code>leanchecker --from-export &lt;workdir&gt;/Victim.exp</code> exit=<b>0</b><pre>Lean default kernel accepts the solution</pre><br><code>leanchecker-paranoid --from-export &lt;workdir&gt;/Victim.exp</code> exit=<b>0</b><pre>Lean default kernel accepts the solution</pre></details></html>
