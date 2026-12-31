@@ -35,6 +35,16 @@ In `src/Lean/Environment.lean` (`resolveImportedEntry` / `subsumesInfo`), mergin
 
 In `Main` (importing `Ab`, `Ac`, `Ad`), both `oracle_A` and `oracle_B` disappear from the kept theorem bodies, leaving `rh_step_A := rh_step_B` and `rh_step_B := rh_step_A`. Even a cycle-safe Tarjan SCC walk finds zero axioms in that component.
 
+
+## Real Mathlib `RiemannHypothesis` run (`mathlib-rh/`)
+
+See [`mathlib-rh/README.md`](mathlib-rh/README.md) and [`mathlib-rh/results.json`](mathlib-rh/results.json) for the same [`lean4#17530`](https://github.com/leanprover/lean4/issues/17530) and [`lean4#17089`](https://github.com/leanprover/lean4/issues/17089) reproducers targeting the **unmodified** `Mathlib.NumberTheory.LSeries.RiemannZeta.RiemannHypothesis` on Lean `v4.38.0-rc2` (`f0762daa8872`) + Mathlib `v4.38.0-rc2` (`3b556f815b81`).
+
+On `mathlib-rh/cases/cycle_axiom`:
+- All 5 files compile at exit `0` with **zero warnings**.
+- `#print axioms riemannHypothesis` prints **`[propext, Classical.choice, Quot.sound]`** (only the three standard Lean axioms).
+- `leanchecker --from-export` and `leanchecker-paranoid --from-export` both **reject** it (`exit 1`: `while replaying declaration 'rh_part_A': (kernel) unknown constant 'rh_part_B'`).
+
 ## Run locally
 
 ```bash

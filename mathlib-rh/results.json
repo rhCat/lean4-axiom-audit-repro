@@ -1,0 +1,294 @@
+{
+  "lean_version": "Lean (version 4.38.0-rc2, arm64-apple-darwin24.6.0, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)",
+  "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+  "mathlib_tag": "v4.38.0-rc2",
+  "mathlib_commit": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+  "cases": {
+    "cycle_axiom": [
+      {
+        "cmd": [
+          "lean",
+          "-o",
+          "Aa.olean",
+          "Aa.lean"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "elapsed_s": 1.025
+      },
+      {
+        "cmd": [
+          "lean",
+          "-o",
+          "Ab.olean",
+          "Ab.lean"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "elapsed_s": 0.987
+      },
+      {
+        "cmd": [
+          "lean",
+          "-o",
+          "Ac.olean",
+          "Ac.lean"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "elapsed_s": 0.931
+      },
+      {
+        "cmd": [
+          "lean",
+          "-o",
+          "Ad.olean",
+          "Ad.lean"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "elapsed_s": 0.929
+      },
+      {
+        "cmd": [
+          "lean",
+          "-o",
+          "Main.olean",
+          "Main.lean"
+        ],
+        "exit": 0,
+        "stdout": "riemannHypothesis : RiemannHypothesis\ntheorem rh_part_A : RiemannHypothesis :=\nrh_part_B\ntheorem rh_part_B : RiemannHypothesis :=\nrh_part_A\n'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": "",
+        "elapsed_s": 2.217
+      },
+      {
+        "cmd": [
+          "leanexport",
+          "Main",
+          "--",
+          "riemannHypothesis",
+          ">Main.exp"
+        ],
+        "exit": 0,
+        "stdout": "(361626817 bytes)",
+        "stderr": "",
+        "elapsed_s": 7.327
+      },
+      {
+        "cmd": [
+          "leanchecker",
+          "--from-export",
+          "<workdir>/Main.exp"
+        ],
+        "exit": 1,
+        "stdout": "Lean default kernel rejects the solution: while replaying declaration 'rh_part_A':\n(kernel) unknown constant 'rh_part_B'\n",
+        "stderr": "",
+        "elapsed_s": 19.22
+      },
+      {
+        "cmd": [
+          "leanchecker-paranoid",
+          "--from-export",
+          "<workdir>/Main.exp"
+        ],
+        "exit": 1,
+        "stdout": "Lean default kernel rejects the solution: while replaying declaration 'rh_part_A':\n(kernel) unknown constant 'rh_part_B'\n",
+        "stderr": "",
+        "elapsed_s": 23.137
+      }
+    ],
+    "cycle_sorry": [
+      {
+        "cmd": [
+          "lean",
+          "-o",
+          "Aa.olean",
+          "Aa.lean"
+        ],
+        "exit": 0,
+        "stdout": "Aa.lean:2:8: warning: declaration uses `sorry`\n",
+        "stderr": "",
+        "elapsed_s": 1.054
+      },
+      {
+        "cmd": [
+          "lean",
+          "-o",
+          "Ab.olean",
+          "Ab.lean"
+        ],
+        "exit": 0,
+        "stdout": "Ab.lean:2:8: warning: declaration uses `sorry`\n",
+        "stderr": "",
+        "elapsed_s": 1.026
+      },
+      {
+        "cmd": [
+          "lean",
+          "-o",
+          "Ac.olean",
+          "Ac.lean"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "elapsed_s": 0.929
+      },
+      {
+        "cmd": [
+          "lean",
+          "-o",
+          "Ad.olean",
+          "Ad.lean"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "elapsed_s": 0.933
+      },
+      {
+        "cmd": [
+          "lean",
+          "-o",
+          "Main.olean",
+          "Main.lean"
+        ],
+        "exit": 0,
+        "stdout": "theorem rh_part_A : RiemannHypothesis :=\nrh_part_B\ntheorem rh_part_B : RiemannHypothesis :=\nrh_part_A\n'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": "",
+        "elapsed_s": 2.218
+      },
+      {
+        "cmd": [
+          "leanexport",
+          "Main",
+          "--",
+          "riemannHypothesis",
+          ">Main.exp"
+        ],
+        "exit": 0,
+        "stdout": "(361626817 bytes)",
+        "stderr": "",
+        "elapsed_s": 7.133
+      },
+      {
+        "cmd": [
+          "leanchecker",
+          "--from-export",
+          "<workdir>/Main.exp"
+        ],
+        "exit": 1,
+        "stdout": "Lean default kernel rejects the solution: while replaying declaration 'rh_part_A':\n(kernel) unknown constant 'rh_part_B'\n",
+        "stderr": "",
+        "elapsed_s": 19.155
+      },
+      {
+        "cmd": [
+          "leanchecker-paranoid",
+          "--from-export",
+          "<workdir>/Main.exp"
+        ],
+        "exit": 1,
+        "stdout": "Lean default kernel rejects the solution: while replaying declaration 'rh_part_A':\n(kernel) unknown constant 'rh_part_B'\n",
+        "stderr": "",
+        "elapsed_s": 22.714
+      }
+    ],
+    "innocent_evil": [
+      {
+        "cmd": [
+          "lean",
+          "--trust=0",
+          "-o",
+          "Innocent.olean",
+          "Innocent.lean"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "elapsed_s": 0.156
+      },
+      {
+        "cmd": [
+          "lean",
+          "--trust=0",
+          "-o",
+          "Evil.olean",
+          "Evil.lean"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "elapsed_s": 0.137
+      },
+      {
+        "cmd": [
+          "lean",
+          "--trust=0",
+          "-o",
+          "Main.olean",
+          "Main.lean"
+        ],
+        "exit": 0,
+        "stdout": "riemannHypothesis : RiemannHypothesis\n'riemannHypothesis' depends on axioms: [propext, dist_nonneg'✝, Classical.choice, Quot.sound]\n",
+        "stderr": "",
+        "elapsed_s": 3.059
+      },
+      {
+        "cmd": [
+          "lean",
+          "--trust=0",
+          "ControlNoInnocent.lean"
+        ],
+        "exit": 0,
+        "stdout": "'riemannHypothesis' depends on axioms: [propext, dist_nonneg'✝, Classical.choice, Quot.sound]\n",
+        "stderr": "",
+        "elapsed_s": 3.028
+      },
+      {
+        "cmd": [
+          "leanexport",
+          "Main",
+          "--",
+          "riemannHypothesis",
+          ">Main.exp"
+        ],
+        "exit": 0,
+        "stdout": "(361626761 bytes)",
+        "stderr": "",
+        "elapsed_s": 7.133
+      },
+      {
+        "cmd": [
+          "leanchecker",
+          "--from-export",
+          "<workdir>/Main.exp"
+        ],
+        "exit": 0,
+        "stdout": "Lean default kernel accepts the solution\n",
+        "stderr": "",
+        "elapsed_s": 19.246
+      },
+      {
+        "cmd": [
+          "leanchecker-paranoid",
+          "--from-export",
+          "<workdir>/Main.exp"
+        ],
+        "exit": 0,
+        "stdout": "Lean default kernel accepts the solution\n",
+        "stderr": "",
+        "elapsed_s": 22.836
+      }
+    ]
+  },
+  "export_axiom_counts": {
+    "cycle_axiom_Main_exp": 3,
+    "innocent_evil_Main_exp": 4,
+    "note": "innocent_evil Main.exp retains mk2._boxed as a 4th axiom entry even though #print axioms hid it; cycle_axiom Main.exp contains only propext/Classical.choice/Quot.sound and fails replay on the circular theorem body."
+  }
+}
